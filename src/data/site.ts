@@ -13,7 +13,7 @@ export const tool = {
 
 export const course = {
   name: `Môn học: ${PENDING}`,
-  className: `Lớp: ${PENDING}`,
+  className: 'Nhóm T055',
 } as const;
 
 export interface Step {
@@ -126,9 +126,10 @@ export interface Member {
 }
 
 export const members: Member[] = [
-  { name: `Thành viên 1 — ${PENDING}`, studentId: PENDING, role: PENDING },
-  { name: `Thành viên 2 — ${PENDING}`, studentId: PENDING, role: PENDING },
-  { name: `Thành viên 3 — ${PENDING}`, studentId: PENDING, role: PENDING },
+  { name: 'Phạm Hữu Minh', studentId: '2A202603330', role: 'Cải thiện và kiểm thử tool cùng nhóm' },
+  { name: 'Nguyễn Thanh Thản', studentId: '2A202603202', role: 'Cải thiện và kiểm thử tool cùng nhóm; làm landing page' },
+  { name: 'Phạm Trần Anh', studentId: '2A202604057', role: 'Cải thiện và kiểm thử tool cùng nhóm' },
+  { name: 'Phạm Hoàng Minh', studentId: '2A202603064', role: 'Cải thiện và kiểm thử tool cùng nhóm' },
 ];
 
 /** Chú thích nguồn của từng lớp cuboid trong demo 3D (INV-2: ghi đúng sự thật). */

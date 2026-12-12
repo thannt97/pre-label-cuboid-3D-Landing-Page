@@ -75,7 +75,7 @@ sources:
 ## Requirements
 
 - **REQ-01 — Màn hình đầu:** Trang shall hiển thị tên tool, một câu mô tả và demo 3D trong màn hình đầu tiên.
-- **REQ-02 — Dữ liệu demo thật:** Demo 3D shall hiển thị point cloud và cuboid tính sẵn từ một cảnh LiDAR thật do tool tạo ra.
+- **REQ-02 — Dữ liệu demo thật:** Demo 3D shall hiển thị point cloud thật với hai lớp cuboid tính sẵn: nhãn vẽ tay và output của tool.
 - **REQ-03 — Xoay và zoom:** WHEN người xem kéo hoặc cuộn trên demo 3D, demo 3D shall xoay hoặc zoom camera theo thao tác.
 - **REQ-04 — Phát theo frame:** Demo 3D shall phát lần lượt các frame của cảnh và cho phép dừng hoặc phát tiếp.
 - **REQ-05 — Bật tắt cuboid:** WHEN người xem bấm nút bật tắt cuboid, demo 3D shall ẩn hoặc hiện toàn bộ cuboid.

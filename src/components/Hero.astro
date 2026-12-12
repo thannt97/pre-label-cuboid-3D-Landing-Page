@@ -1,5 +1,6 @@
 ---
 import { tool } from '../data/site';
+import LidarDemo from './LidarDemo.astro';
 ---
 
 <header class="border-b border-line">
@@ -19,19 +20,6 @@ import { tool } from '../data/site';
       </a>
     </div>
 
-    <!-- Khung demo 3D: S2 thay nội dung bên trong bằng component Three.js có client:visible. -->
-    <div
-      id="demo-3d"
-      class="relative aspect-video w-full overflow-hidden rounded-lg border border-line bg-surface bg-[linear-gradient(to_right,rgb(51_65_85/0.5)_1px,transparent_1px),linear-gradient(to_bottom,rgb(51_65_85/0.5)_1px,transparent_1px)] bg-[size:32px_32px]"
-    >
-      <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center">
-        <svg viewBox="0 0 64 64" class="h-16 w-16 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
-          <path d="M32 8 L54 19 L54 45 L32 56 L10 45 L10 19 Z" />
-          <path d="M10 19 L32 30 L54 19 M32 30 L32 56" />
-        </svg>
-        <p class="font-medium text-slate-200">Demo 3D LiDAR — đang cập nhật</p>
-        <p class="text-sm text-slate-400">Point cloud và cuboid theo từng frame sẽ hiển thị tại đây.</p>
-      </div>
-    </div>
+    <LidarDemo />
   </div>
 </header>

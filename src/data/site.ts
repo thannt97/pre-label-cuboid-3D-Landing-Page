@@ -131,6 +131,19 @@ export const members: Member[] = [
   { name: `Thành viên 3 — ${PENDING}`, studentId: PENDING, role: PENDING },
 ];
 
+/** Chú thích nguồn của từng lớp cuboid trong demo 3D (INV-2: ghi đúng sự thật). */
+export const demoLayers = {
+  manual: {
+    label: 'Nhãn vẽ tay',
+    caption: 'Nhãn vẽ tay trên CVAT — task D26-N53-P1-01, 5 frame.',
+  },
+  tool: {
+    label: 'Output auto-annotate',
+    caption: 'Output auto-annotate (lidar3d), chưa qua người sửa.',
+    pendingCaption: `Output tool — ${PENDING.toLowerCase()}.`,
+  },
+} as const;
+
 /** Các phần bằng chứng sẽ hoàn thiện ở S3. */
 export const pendingSections = [
   { id: 'ket-qua', title: 'Kết quả', note: 'Bảng số liệu theo tác vụ, kèm kích thước mẫu và nguồn đo.' },

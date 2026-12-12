@@ -1,0 +1,94 @@
+---
+import { demoLayers } from '../data/site';
+
+const btn =
+  'rounded-md border border-line bg-surface-raised px-3 py-1.5 text-sm font-medium text-slate-200 transition hover:border-accent disabled:cursor-not-allowed disabled:opacity-40 aria-pressed:border-accent aria-pressed:text-accent';
+---
+
+<!-- Demo 3D LiDAR. Three.js chỉ được tải khi khung này vào màn hình (AGENTS.md). -->
+<figure
+  id="demo-3d"
+  class="w-full"
+  data-caption-manual={demoLayers.manual.caption}
+  data-caption-tool={demoLayers.tool.caption}
+>
+  <div class="relative aspect-video w-full overflow-hidden rounded-lg border border-line bg-surface">
+    <div data-stage class="absolute inset-0"></div>
+    <div data-preview class="absolute inset-0">
+      <img
+        src="/demo/preview.png"
+        alt="Point cloud LiDAR nhìn từ trên xuống, các cuboid vẽ quanh xe và người đi bộ"
+        width="1280"
+        height="720"
+        class="h-full w-full object-cover"
+      />
+      <p
+        data-status
+        class="absolute bottom-2 left-2 rounded bg-slate-950/80 px-2 py-1 text-xs text-slate-300"
+        role="status"
+      >
+        Đang tải demo 3D…
+      </p>
+    </div>
+  </div>
+
+  <div data-controls class="mt-3 flex flex-wrap items-center gap-2">
+    <button type="button" data-play class={btn} aria-pressed="true" disabled>Dừng</button>
+    <span data-frame class="min-w-20 font-mono text-sm text-slate-400">Frame 1/5</span>
+    <button type="button" data-toggle class={btn} aria-pressed="true" disabled>Ẩn cuboid</button>
+    <span class="mx-1 hidden h-5 w-px bg-line sm:inline-block" aria-hidden="true"></span>
+    <button type="button" data-layer="manual" class={btn} aria-pressed="true" disabled>{demoLayers.manual.label}</button>
+    <button type="button" data-layer="tool" class={btn} aria-pressed="false" disabled>{demoLayers.tool.label}</button>
+  </div>
+
+  <p data-tool-pending class="mt-2 text-xs text-slate-500">{demoLayers.tool.pendingCaption}</p>
+  <figcaption data-caption class="mt-2 text-sm text-slate-400">{demoLayers.manual.caption}</figcaption>
+  <p class="mt-1 text-xs text-slate-500">Kéo để xoay, cuộn hoặc chụm hai ngón để phóng to.</p>
+</figure>
+
+<script>
+  const root = document.getElementById('demo-3d');
+  if (root) {
+    const q = <T extends HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const status = q('[data-status]');
+
+    const observer = new IntersectionObserver(
+      async ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        // Kiểm tra WebGL trước khi tải Three.js, để máy không có WebGL không phải tải chunk 3D.
+        const canvas = document.createElement('canvas');
+        if (!(canvas.getContext('webgl2') || canvas.getContext('webgl'))) {
+          status.textContent = 'Trình duyệt không hỗ trợ WebGL — đang hiển thị ảnh tĩnh.';
+          return;
+        }
+        try {
+          const { startDemo } = await import('./LidarDemo');
+          await startDemo({
+            root,
+            stage: q('[data-stage]'),
+            preview: q('[data-preview]'),
+            status,
+            play: q<HTMLButtonElement>('[data-play]'),
+            frame: q('[data-frame]'),
+            toggle: q<HTMLButtonElement>('[data-toggle]'),
+            layerButtons: {
+              manual: q<HTMLButtonElement>('[data-layer="manual"]'),
+              tool: q<HTMLButtonElement>('[data-layer="tool"]'),
+            },
+            caption: q('[data-caption]'),
+            toolPending: q('[data-tool-pending]'),
+            captions: {
+              manual: root.dataset.captionManual ?? '',
+              tool: root.dataset.captionTool ?? '',
+            },
+          });
+        } catch {
+          status.textContent = 'Không tải được demo 3D — đang hiển thị ảnh tĩnh.';
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    observer.observe(root);
+  }
+</script>

@@ -1,0 +1,18 @@
+@import "tailwindcss";
+
+/* Token màu tạm thời — thay khi có thiết kế chính thức. */
+@theme {
+  --color-accent: var(--color-cyan-400);
+  --color-accent-strong: var(--color-cyan-300);
+  --color-surface: var(--color-slate-900);
+  --color-surface-raised: var(--color-slate-800);
+  --color-line: var(--color-slate-700);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-wrap: anywhere;
+}

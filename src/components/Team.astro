@@ -1,0 +1,28 @@
+---
+import { members } from '../data/site';
+---
+
+<section id="nhom" class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h2 class="text-3xl font-bold text-white">Nhóm thực hiện</h2>
+    <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        members.map((m) => (
+          <li data-member class="rounded-lg border border-line bg-surface p-5">
+            <h3 class="font-semibold text-white">{m.name}</h3>
+            <dl class="mt-3 space-y-1 text-sm">
+              <div class="flex gap-2">
+                <dt class="text-slate-500">MSSV:</dt>
+                <dd class="text-slate-300">{m.studentId}</dd>
+              </div>
+              <div class="flex gap-2">
+                <dt class="shrink-0 text-slate-500">Phần việc:</dt>
+                <dd class="text-slate-300">{m.role}</dd>
+              </div>
+            </dl>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

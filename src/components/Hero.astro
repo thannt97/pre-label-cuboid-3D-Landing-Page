@@ -1,0 +1,37 @@
+---
+import { tool } from '../data/site';
+---
+
+<header class="border-b border-line">
+  <div class="mx-auto grid max-w-6xl items-center gap-8 px-4 py-10 sm:px-6 md:py-14 lg:grid-cols-[2fr_3fr]">
+    <div>
+      <p class="text-sm font-medium tracking-wide text-accent uppercase">Công cụ gán nhãn tự động</p>
+      <h1 class="mt-2 font-mono text-4xl font-bold text-white sm:text-5xl">{tool.name}</h1>
+      <p class="mt-4 text-lg text-slate-100">{tool.tagline}</p>
+      <p class="mt-3 text-slate-400">{tool.description}</p>
+      <a
+        href={tool.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-6 inline-flex items-center gap-2 rounded-md bg-accent px-5 py-2.5 font-semibold text-slate-950 transition hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+      >
+        Xem mã nguồn trên GitHub
+      </a>
+    </div>
+
+    <!-- Khung demo 3D: S2 thay nội dung bên trong bằng component Three.js có client:visible. -->
+    <div
+      id="demo-3d"
+      class="relative aspect-video w-full overflow-hidden rounded-lg border border-line bg-surface bg-[linear-gradient(to_right,rgb(51_65_85/0.5)_1px,transparent_1px),linear-gradient(to_bottom,rgb(51_65_85/0.5)_1px,transparent_1px)] bg-[size:32px_32px]"
+    >
+      <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 p-4 text-center">
+        <svg viewBox="0 0 64 64" class="h-16 w-16 text-accent" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+          <path d="M32 8 L54 19 L54 45 L32 56 L10 45 L10 19 Z" />
+          <path d="M10 19 L32 30 L54 19 M32 30 L32 56" />
+        </svg>
+        <p class="font-medium text-slate-200">Demo 3D LiDAR — đang cập nhật</p>
+        <p class="text-sm text-slate-400">Point cloud và cuboid theo từng frame sẽ hiển thị tại đây.</p>
+      </div>
+    </div>
+  </div>
+</header>

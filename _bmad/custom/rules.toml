@@ -1,0 +1,11 @@
+# Quy tắc dùng chung cho mọi skill BMad trong dự án này (team, được commit).
+
+[[rules]]
+id = "vietnamese-language"
+match = "bmad-*"
+
+[rules.agent]
+persistent_facts = ["Communicate with the user in Vietnamese and write every document and artifact in Vietnamese. Keep code, identifiers, file paths and commands as they are."]
+
+[rules.workflow]
+persistent_facts = ["Communicate with the user in Vietnamese and write every document and artifact in Vietnamese. Keep code, identifiers, file paths and commands as they are."]

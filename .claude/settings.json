@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(uv run \"d:\\\\pre-label-cuboid-3D-Landing-Page\\\\_bmad\\\\scripts\\\\resolve_customization.py\" --skill \"d:\\\\pre-label-cuboid-3D-Landing-Page\\\\.claude\\\\skills\\\\bmad-brainstorming\" --project-root \"d:\\\\pre-label-cuboid-3D-Landing-Page\" --key workflow)",
+      "PowerShell(uv run \"d:\\\\pre-label-cuboid-3D-Landing-Page\\\\_bmad\\\\scripts\\\\resolve_config.py\" --project-root \"d:\\\\pre-label-cuboid-3D-Landing-Page\" --key core.output_folder --key core.active_initiative)"
+    ]
+  }
+}

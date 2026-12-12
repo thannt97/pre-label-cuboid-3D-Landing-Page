@@ -1,0 +1,8 @@
+// Deploy trang tĩnh lên Cloudflare Workers (static assets), không dùng SSR adapter (INV-4).
+{
+  "name": "pre-label-cuboid-3d-landing-page",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

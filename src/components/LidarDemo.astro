@@ -9,7 +9,7 @@ const btn =
 <figure
   id="demo-3d"
   class="w-full"
-  data-caption-manual={demoLayers.manual.caption}
+  data-caption-gt={demoLayers.gt.caption}
   data-caption-tool={demoLayers.tool.caption}
 >
   <div class="relative aspect-video w-full overflow-hidden rounded-lg border border-line bg-surface">
@@ -17,7 +17,7 @@ const btn =
     <div data-preview class="absolute inset-0">
       <img
         src="/demo/preview.png"
-        alt="Point cloud LiDAR nhìn từ trên xuống, các cuboid vẽ quanh xe và người đi bộ"
+        alt="Point cloud LiDAR nuScenes scene-0061 nhìn từ trên xuống, kèm cuboid output của lidar3d ở khung đầu"
         width="1280"
         height="720"
         class="h-full w-full object-cover"
@@ -34,15 +34,15 @@ const btn =
 
   <div data-controls class="mt-3 flex flex-wrap items-center gap-2">
     <button type="button" data-play class={btn} aria-pressed="true" disabled>Dừng</button>
-    <span data-frame class="min-w-20 font-mono text-sm text-slate-400">Frame 1/5</span>
+    <span data-frame class="min-w-24 font-mono text-sm text-slate-400">Frame 1/39</span>
     <button type="button" data-toggle class={btn} aria-pressed="true" disabled>Ẩn cuboid</button>
     <span class="mx-1 hidden h-5 w-px bg-line sm:inline-block" aria-hidden="true"></span>
-    <button type="button" data-layer="manual" class={btn} aria-pressed="true" disabled>{demoLayers.manual.label}</button>
-    <button type="button" data-layer="tool" class={btn} aria-pressed="false" disabled>{demoLayers.tool.label}</button>
+    <button type="button" data-layer="tool" class={btn} aria-pressed="true" disabled>{demoLayers.tool.label}</button>
+    <button type="button" data-layer="gt" class={btn} aria-pressed="false" disabled>{demoLayers.gt.label}</button>
   </div>
 
-  <p data-tool-pending class="mt-2 text-xs text-slate-500">{demoLayers.tool.pendingCaption}</p>
-  <figcaption data-caption class="mt-2 text-sm text-slate-400">{demoLayers.manual.caption}</figcaption>
+  <figcaption data-caption class="mt-2 text-sm text-slate-400">{demoLayers.tool.caption}</figcaption>
+  <p class="mt-1 text-xs text-slate-500">{demoLayers.attribution}</p>
   <p class="mt-1 text-xs text-slate-500">Kéo để xoay, cuộn hoặc chụm hai ngón để phóng to.</p>
 </figure>
 
@@ -73,13 +73,12 @@ const btn =
             frame: q('[data-frame]'),
             toggle: q<HTMLButtonElement>('[data-toggle]'),
             layerButtons: {
-              manual: q<HTMLButtonElement>('[data-layer="manual"]'),
+              gt: q<HTMLButtonElement>('[data-layer="gt"]'),
               tool: q<HTMLButtonElement>('[data-layer="tool"]'),
             },
             caption: q('[data-caption]'),
-            toolPending: q('[data-tool-pending]'),
             captions: {
-              manual: root.dataset.captionManual ?? '',
+              gt: root.dataset.captionGt ?? '',
               tool: root.dataset.captionTool ?? '',
             },
           });

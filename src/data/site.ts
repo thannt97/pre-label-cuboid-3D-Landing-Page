@@ -134,15 +134,17 @@ export const members: Member[] = [
 
 /** Chú thích nguồn của từng lớp cuboid trong demo 3D (INV-2: ghi đúng sự thật). */
 export const demoLayers = {
-  manual: {
-    label: 'Nhãn vẽ tay',
-    caption: 'Nhãn vẽ tay trên CVAT — task D26-N53-P1-01, 5 frame.',
-  },
   tool: {
     label: 'Output auto-annotate',
-    caption: 'Output auto-annotate (lidar3d), chưa qua người sửa.',
-    pendingCaption: `Output tool — ${PENDING.toLowerCase()}.`,
+    caption:
+      'Output lidar3d (CenterPoint, trọng số công khai OpenMMLab, ngưỡng điểm 0,30), tính riêng từng khung: chưa nối track, chưa kiểm chéo PointPillars, chưa qua người sửa — 2.675 cuboid trên 39 khung.',
   },
+  gt: {
+    label: 'Nhãn chuẩn nuScenes',
+    caption: 'Nhãn chuẩn của nuScenes cho cùng cảnh — 3.333 cuboid trên 39 khung, dùng làm mốc so sánh.',
+  },
+  attribution:
+    'Cảnh scene-0061 của nuScenes v1.0-mini (CC BY-NC-SA 4.0, phi thương mại); cùng lần đo với bảng Kết quả và video.',
 } as const;
 
 // ---------------------------------------------------------------------------

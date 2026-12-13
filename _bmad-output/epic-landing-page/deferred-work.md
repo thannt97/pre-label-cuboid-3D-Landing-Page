@@ -30,3 +30,6 @@
 - source_plan: `_bmad-output/epic-landing-page/plan-s3-bang-chung-ket-qua.md`
   summary: Để repo `thannt97/pre-label-cuboid-3D-Landing-Page` ở chế độ public (hoặc đổi `siteRepoUrl`) để lệnh tái lập nuScenes mini trên trang chạy được với người ngoài.
   evidence: Lệnh "Tái lập đánh giá nuScenes mini" clone repo này; repo private thì `git clone` thất bại.
+- source_plan: none
+  summary: Mục "nạp lớp Output auto-annotate cho job 34" đã được thay bằng demo nuScenes mini scene-0061 (`scripts/export_nuscenes_demo.py`); `scripts/export_demo.py --layer manual` giờ ghi `boxes-manual.json` mà demo không còn đọc — xóa hoặc cập nhật script nếu quay lại dùng CVAT.
+  evidence: Demo đọc `boxes-gt.json` và `boxes-tool.json`; người dùng chọn cách 2 (dùng kết quả thật có sẵn) thay vì chạy lidar3d trên job 34.

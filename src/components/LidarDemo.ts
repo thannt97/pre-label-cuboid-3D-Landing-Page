@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-type Layer = 'manual' | 'tool';
+type Layer = 'gt' | 'tool';
 
 interface Box {
   track: string;
@@ -29,18 +29,24 @@ export interface DemoElements {
   toggle: HTMLButtonElement;
   layerButtons: Record<Layer, HTMLButtonElement>;
   caption: HTMLElement;
-  toolPending: HTMLElement;
   captions: Record<Layer, string>;
 }
 
+// Nhãn nuScenes (scripts/export_nuscenes_demo.py); cùng màu với ảnh preview.
 const LABEL_COLORS: Record<string, number> = {
-  Car: 0x22d3ee,
-  Van: 0xa78bfa,
-  Truck: 0xf59e0b,
-  Pedestrian: 0xf472b6,
-  Cyclist: 0x4ade80,
+  car: 0x22d3ee,
+  truck: 0xf59e0b,
+  bus: 0xfb923c,
+  trailer: 0xeab308,
+  construction_vehicle: 0xfacc15,
+  pedestrian: 0xf472b6,
+  motorcycle: 0x4ade80,
+  bicycle: 0x86efac,
+  barrier: 0x94a3b8,
+  traffic_cone: 0xf87171,
 };
-const FRAME_MS = 700;
+// Keyframe nuScenes cách nhau 0,5 s.
+const FRAME_MS = 500;
 
 /** points.bin: Uint32 số frame, Uint32 số điểm mỗi frame, rồi Int16 x,y,z (cm). */
 function parsePoints(buf: ArrayBuffer): Float32Array[] {
@@ -77,16 +83,16 @@ async function fetchBoxes(url: string): Promise<BoxFile | null> {
 }
 
 export async function startDemo(el: DemoElements): Promise<void> {
-  const [pointsRes, manual, tool] = await Promise.all([
+  const [pointsRes, gt, tool] = await Promise.all([
     fetch('/demo/points.bin'),
-    fetchBoxes('/demo/boxes-manual.json'),
-    fetchBoxes('/demo/boxes-tool.json').catch(() => null),
+    fetchBoxes('/demo/boxes-gt.json'),
+    fetchBoxes('/demo/boxes-tool.json'),
   ]);
-  if (!pointsRes.ok || !manual) throw new Error('Thiếu dữ liệu demo');
+  if (!pointsRes.ok || !gt || !tool) throw new Error('Thiếu dữ liệu demo');
   const frames = parsePoints(await pointsRes.arrayBuffer());
-  const layers: Partial<Record<Layer, BoxFile>> = { manual, ...(tool ? { tool } : {}) };
+  const layers: Record<Layer, BoxFile> = { gt, tool };
 
-  // Cảnh: CVAT dùng z hướng lên, Three.js dùng y hướng lên → xoay cả nhóm −90° quanh X.
+  // Cảnh: LiDAR dùng z hướng lên, Three.js dùng y hướng lên → xoay cả nhóm −90° quanh X.
   const scene = new THREE.Scene();
   const world = new THREE.Group();
   world.rotation.x = -Math.PI / 2;
@@ -132,17 +138,17 @@ export async function startDemo(el: DemoElements): Promise<void> {
   el.stage.appendChild(renderer.domElement);
 
   const camera = new THREE.PerspectiveCamera(50, 16 / 9, 0.5, 500);
-  camera.position.set(0, 38, 42);
+  camera.position.set(0, 55, 60);
   const controls = new OrbitControls(camera, renderer.domElement);
   controls.enableDamping = true;
-  controls.maxDistance = 140;
+  controls.maxDistance = 180;
   controls.minDistance = 5;
   controls.maxPolarAngle = Math.PI / 2 - 0.05;
   controls.target.set(0, 0, 0);
   controls.update();
 
   let frame = 0;
-  let layer: Layer = 'manual';
+  let layer: Layer = 'tool';
   let showBoxes = true;
   let playing = true;
   let timer: number | undefined;
@@ -152,7 +158,7 @@ export async function startDemo(el: DemoElements): Promise<void> {
 
   const renderBoxes = () => {
     boxGroup.clear();
-    const boxes = layers[layer]?.frames[frame] ?? [];
+    const boxes = layers[layer].frames[frame] ?? [];
     for (const b of boxes) {
       const line = new THREE.LineSegments(boxEdges, materialFor(b.label));
       line.position.set(b.c[0], b.c[1], b.c[2]);
@@ -184,7 +190,7 @@ export async function startDemo(el: DemoElements): Promise<void> {
 
   const setLayer = (next: Layer) => {
     layer = next;
-    for (const key of ['manual', 'tool'] as Layer[]) {
+    for (const key of ['tool', 'gt'] as Layer[]) {
       el.layerButtons[key].setAttribute('aria-pressed', String(key === layer));
     }
     el.caption.textContent = el.captions[layer];
@@ -200,14 +206,8 @@ export async function startDemo(el: DemoElements): Promise<void> {
     el.toggle.textContent = showBoxes ? 'Ẩn cuboid' : 'Hiện cuboid';
     needsRender = true;
   });
-  el.layerButtons.manual.addEventListener('click', () => setLayer('manual'));
-  if (layers.tool) {
-    el.layerButtons.tool.disabled = false;
-    el.toolPending.hidden = true;
-    el.layerButtons.tool.addEventListener('click', () => setLayer('tool'));
-  } else {
-    el.layerButtons.tool.disabled = true;
-  }
+  el.layerButtons.tool.addEventListener('click', () => setLayer('tool'));
+  el.layerButtons.gt.addEventListener('click', () => setLayer('gt'));
   controls.addEventListener('change', () => (needsRender = true));
 
   const resize = () => {
@@ -245,11 +245,12 @@ export async function startDemo(el: DemoElements): Promise<void> {
 
   resize();
   showFrame(0);
-  setLayer('manual');
+  setLayer('tool');
   setPlaying(true);
   el.preview.hidden = true;
   el.play.disabled = false;
   el.toggle.disabled = false;
-  el.layerButtons.manual.disabled = false;
+  el.layerButtons.tool.disabled = false;
+  el.layerButtons.gt.disabled = false;
   startLoop();
 }

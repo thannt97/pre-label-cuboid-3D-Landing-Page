@@ -37,6 +37,17 @@ LABEL_COLORS = {
     "Truck": (245, 158, 11),
     "Pedestrian": (244, 114, 182),
     "Cyclist": (74, 222, 128),
+    # Nhãn nuScenes (scripts/export_nuscenes_demo.py)
+    "car": (34, 211, 238),
+    "truck": (245, 158, 11),
+    "bus": (251, 146, 60),
+    "trailer": (234, 179, 8),
+    "construction_vehicle": (250, 204, 21),
+    "pedestrian": (244, 114, 182),
+    "motorcycle": (74, 222, 128),
+    "bicycle": (134, 239, 172),
+    "barrier": (148, 163, 184),
+    "traffic_cone": (248, 113, 113),
 }
 DEFAULT_COLOR = (226, 232, 240)
 

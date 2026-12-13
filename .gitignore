@@ -13,3 +13,6 @@ dist/
 # environment
 .env
 .env.*
+
+# python
+__pycache__/

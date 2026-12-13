@@ -33,3 +33,6 @@
 - source_plan: none
   summary: Mục "nạp lớp Output auto-annotate cho job 34" đã được thay bằng demo nuScenes mini scene-0061 (`scripts/export_nuscenes_demo.py`); `scripts/export_demo.py --layer manual` giờ ghi `boxes-manual.json` mà demo không còn đọc — xóa hoặc cập nhật script nếu quay lại dùng CVAT.
   evidence: Demo đọc `boxes-gt.json` và `boxes-tool.json`; người dùng chọn cách 2 (dùng kết quả thật có sẵn) thay vì chạy lidar3d trên job 34.
+- source_plan: none
+  summary: Mục "ảnh cho 12 tác vụ còn lại (OQ-7)" không còn cần — trang chỉ giới thiệu tác vụ pre-label cuboid 3D (REQ-08 cập nhật 2026-12-13).
+  evidence: Người dùng yêu cầu phần tác vụ chỉ gồm pre-label 3D.

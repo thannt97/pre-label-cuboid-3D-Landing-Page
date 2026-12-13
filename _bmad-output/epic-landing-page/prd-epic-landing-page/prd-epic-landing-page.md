@@ -28,13 +28,13 @@ sources:
 
 ## Context
 
-- **Sản phẩm được giới thiệu:** `auto-annotate` ([temptool](https://github.com/lto7777777/temptool)) — CLI Python (`annotate.py`) gán nhãn sơ bộ cho job CVAT để người kiểm tra và sửa lại. Trang giới thiệu **toàn bộ 13 tác vụ** (ảnh 2D, tracking video, LiDAR), với **cuboid 3D từ LiDAR (`lidar3d`) là điểm nhấn**.
+- **Sản phẩm được giới thiệu:** `auto-annotate` ([temptool](https://github.com/lto7777777/temptool)) — CLI Python (`annotate.py`) gán nhãn sơ bộ cho job CVAT để người kiểm tra và sửa lại. Trang chỉ giới thiệu **một tác vụ: pre-label cuboid 3D từ LiDAR (`lidar3d`)**; các tác vụ 2D khác của tool không đưa lên trang (quyết định của nhóm, 2026-12-13).
 - **Vấn đề:** gán nhãn tay trên CVAT tốn nhiều thời gian, nhất là cuboid 3D qua nhiều frame LiDAR; tool tạo bản nháp để người chỉ cần duyệt và sửa.
 - **Người đọc:** giảng viên chấm bài. Bối cảnh là dự án học tập theo môn học, nhóm sinh viên làm.
 - **Hành động mong muốn:** giảng viên xem demo 3D, xem bảng kết quả, xem video demo, mở repo GitHub; ai muốn thì chạy thử theo lệnh trên trang.
 - **Demo 3D:** hiển thị kết quả tính sẵn — point cloud và cuboid hiện dần theo frame; trang không chạy model.
 - **Ngoài phạm vi:** host hoặc chạy tool trên trang; công bố checkpoint LiDAR đã fine-tune; form liên hệ hay backend.
-- **Danh từ dùng chung:** *trang* (landing page), *tool* (`auto-annotate`), *demo 3D* (khung Three.js hiển thị point cloud và cuboid), *tác vụ* (một trong 13 task của tool), *bảng kết quả*.
+- **Danh từ dùng chung:** *trang* (landing page), *tool* (`auto-annotate`), *demo 3D* (khung Three.js hiển thị point cloud và cuboid), *tác vụ* (`lidar3d` — pre-label cuboid 3D), *bảng kết quả*.
 
 **Kết quả then chốt**
 
@@ -55,7 +55,7 @@ sources:
 **UJ-1 — Giảng viên nắm được tool trong ba phút.**
 1. Cô Lan (giảng viên) mở link trang từ bài nộp của nhóm. Màn hình đầu hiện tên tool, một câu mô tả và demo 3D đang phát cảnh LiDAR có cuboid. (REQ-01, REQ-02, REQ-04)
 2. Cô cuộn xuống phần "Cách hoạt động": job CVAT → tool tạo bản nháp → người duyệt và sửa → đẩy lại CVAT. (REQ-10)
-3. Cô lướt lưới 13 tác vụ, mỗi tác vụ có tên, một câu và ảnh kết quả. (REQ-08)
+3. Cô đọc phần tác vụ pre-label cuboid 3D: đầu vào, đầu ra, model và các bước một lần chạy. (REQ-08)
 4. Cô xem bảng kết quả: ví dụ `lidar3d` mặc định tạo 73 track trên job 2801 (40 frame), kèm ghi chú "nhóm tự đo". (REQ-09, REQ-20)
 5. **Giá trị:** cô hiểu tool làm gì và làm tốt đến đâu, rồi bấm vào repo GitHub để xem code. (REQ-13)
 
@@ -82,7 +82,7 @@ sources:
 - **REQ-05 — Bật tắt cuboid:** WHEN người xem bấm nút bật tắt cuboid, demo 3D shall ẩn hoặc hiện toàn bộ cuboid.
 - **REQ-06 — Không có WebGL:** IF trình duyệt không hỗ trợ WebGL, THEN trang shall hiển thị ảnh tĩnh của cảnh thay cho demo 3D.
 - **REQ-07 — Đang tải demo:** IF dữ liệu demo 3D chưa tải xong, THEN trang shall hiển thị ảnh xem trước của cảnh tại vị trí demo 3D.
-- **REQ-08 — Lưới 13 tác vụ:** Trang shall hiển thị 13 tác vụ, mỗi tác vụ có tên, một câu mô tả và một ảnh kết quả.
+- **REQ-08 — Tác vụ pre-label cuboid 3D:** Trang shall hiển thị tác vụ `lidar3d` với đầu vào, đầu ra, model và các bước xử lý; không hiển thị các tác vụ 2D. (Cập nhật 2026-12-13, thay cho lưới 13 tác vụ.)
 - **REQ-09 — Bảng kết quả:** Trang shall hiển thị bảng kết quả theo tác vụ, mỗi dòng có số liệu, kích thước mẫu và nguồn đo.
 - **REQ-10 — Cách hoạt động:** Trang shall hiển thị sơ đồ quy trình từ job CVAT đến bản nháp, người duyệt và đẩy lại CVAT.
 - **REQ-11 — Chạy thử:** Trang shall hiển thị lệnh cài đặt và lệnh chạy mẫu, mỗi lệnh có nút sao chép.
@@ -127,7 +127,7 @@ sources:
 
 ### Nội dung và giọng văn
 
-- **Thứ tự các phần:** Màn hình đầu (tên, mô tả, demo 3D, nút GitHub) → Cách hoạt động → 13 tác vụ → Kết quả → Video demo → Chạy thử → Giới hạn → Nhóm → Chân trang (GitHub, môn học).
+- **Thứ tự các phần:** Màn hình đầu (tên, mô tả, demo 3D, nút GitHub) → Cách hoạt động → Tác vụ pre-label cuboid 3D → Kết quả → Video demo → Chạy thử → Giới hạn → Nhóm → Chân trang (GitHub, môn học).
 - **Giọng văn:** kỹ thuật, ngắn gọn, trung thực; không phóng đại, mọi số liệu đi kèm nguồn.
 - **Nền tảng:** trình duyệt desktop là chính (giảng viên chấm trên máy tính), vẫn hiển thị tốt trên điện thoại.
 

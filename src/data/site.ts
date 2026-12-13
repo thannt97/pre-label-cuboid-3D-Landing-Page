@@ -5,9 +5,9 @@ export const PENDING = 'Đang cập nhật';
 
 export const tool = {
   name: 'auto-annotate',
-  tagline: 'Gán nhãn sơ bộ cho job CVAT — từ ảnh 2D đến cuboid 3D trên LiDAR',
+  tagline: 'Pre-label cuboid 3D cho job point cloud LiDAR trên CVAT',
   description:
-    'Công cụ dòng lệnh Python tạo bản nháp nhãn cho 13 loại tác vụ trên CVAT, để người gán nhãn chỉ cần duyệt và sửa thay vì vẽ lại từ đầu. Điểm nhấn: cuboid 3D theo track qua nhiều frame LiDAR.',
+    'Công cụ dòng lệnh Python (tác vụ lidar3d) tạo bản nháp cuboid 3D theo track qua nhiều frame LiDAR trên CVAT, để người gán nhãn chỉ cần duyệt và sửa thay vì vẽ lại từ đầu.',
   githubUrl: 'https://github.com/lto7777777/temptool',
 } as const;
 
@@ -24,11 +24,11 @@ export interface Step {
 export const steps: Step[] = [
   {
     title: 'Job CVAT',
-    description: 'Chọn job cần gán nhãn trên CVAT: ảnh, video hoặc point cloud LiDAR.',
+    description: 'Chọn job point cloud LiDAR cần gán cuboid 3D trên CVAT.',
   },
   {
     title: 'Tool tạo bản nháp',
-    description: 'auto-annotate chạy model phù hợp với tác vụ và sinh nhãn sơ bộ cho từng frame.',
+    description: 'auto-annotate chạy lidar3d: phát hiện vật thể trên từng frame rồi nối thành track cuboid.',
   },
   {
     title: 'Người duyệt và sửa',
@@ -51,73 +51,29 @@ export interface Task {
 
 export const tasks: Task[] = [
   {
-    id: 'seg',
-    name: 'Phân đoạn đa giác',
-    description: 'Vẽ đa giác cho từng đối tượng trong cảnh đường phố bằng Mask2Former (Cityscapes).',
-  },
-  {
-    id: 'bbox',
-    name: 'Khung chữ nhật',
-    description: 'Phát hiện đối tượng bằng YOLO11s, được YOLO11n kiểm chéo để đánh dấu khung cần xem lại.',
-  },
-  {
-    id: 'pose',
-    name: 'Tư thế người',
-    description: 'Đặt 17 khớp cơ thể theo chuẩn COCO; khớp model không nhìn thấy được bỏ trống.',
-  },
-  {
-    id: 'face',
-    name: 'Điểm mốc khuôn mặt',
-    description: 'Đặt điểm mốc lên mắt, chân mày, mũi, miệng và hàm bằng MediaPipe Face Landmarker.',
-  },
-  {
-    id: 'hand',
-    name: 'Điểm mốc bàn tay',
-    description: 'Đặt 21 điểm lên đầu ngón, khớp ngón và cổ tay bằng MediaPipe Hand Landmarker.',
-  },
-  {
-    id: 'lane',
-    name: 'Vạch kẻ làn',
-    description: 'Vẽ đường gấp khúc theo vạch kẻ làn trên ảnh dashcam bằng TwinLiteNet.',
-  },
-  {
-    id: 'drivable',
-    name: 'Vùng lái được',
-    description: 'Tô vùng mặt đường xe có thể chạy phía trước từ ảnh dashcam bằng TwinLiteNet.',
-  },
-  {
-    id: 'cuboid3d',
-    name: 'Cuboid trên ảnh 2D',
-    description: 'Ước lượng hộp 3D của xe từ một ảnh camera và vẽ lên ảnh theo bố cục 2D của CVAT.',
-  },
-  {
-    id: 'tracking',
-    name: 'Theo dõi đối tượng',
-    description: 'Gắn mã định danh cho đối tượng xuyên suốt video bằng YOLO11n kết hợp ByteTrack.',
-  },
-  {
-    id: 'skeleton',
-    name: 'Khung xương',
-    description: 'Tạo khung xương cơ thể theo nhãn skeleton của CVAT, đánh dấu khớp bị che khuất.',
-  },
-  {
-    id: 'segmask',
-    name: 'Mặt nạ phân đoạn',
-    description: 'Xuất kết quả phân đoạn dưới dạng mặt nạ điểm ảnh thay cho đa giác.',
-  },
-  {
-    id: 'faceskel',
-    name: 'Khung xương khuôn mặt',
-    description: 'Dựng 7 vùng khuôn mặt với 50 điểm đánh số theo hướng dẫn gán nhãn của môn học.',
-  },
-  {
     id: 'lidar3d',
-    name: 'Cuboid 3D trên LiDAR',
+    name: 'Pre-label cuboid 3D trên LiDAR',
     description:
-      'Phát hiện vật thể trên point cloud bằng CenterPoint, kiểm chéo bằng PointPillars, rồi nối thành track cuboid qua các frame.',
+      'Phát hiện vật thể trên point cloud bằng CenterPoint, kiểm chéo bằng PointPillars, rồi nối thành track cuboid qua các frame và đẩy lên CVAT dưới dạng bản nháp (source=auto).',
     highlight: true,
   },
 ];
+
+/** Đầu vào, đầu ra và các bước của lidar3d (README temptool @ 7792bea, mục "lidar3d"). */
+export const lidarTask = {
+  facts: [
+    { label: 'Đầu vào', value: 'Job point cloud CVAT dữ liệu nuScenes: mỗi frame một lượt quét LiDAR 32 tia và 6 ảnh camera, chuỗi 20 frame cách nhau 0,5 s.' },
+    { label: 'Đầu ra', value: 'Track cuboid 3D theo 8 lớp của guideline; xe tới 50 m, người đi bộ và xe hai bánh tới 40 m, rào chắn tới 30 m.' },
+    { label: 'Model', value: 'CenterPoint pillar 0,2 (nuScenes) fine-tune trên single sweep; PointPillars FPN làm model kiểm chéo. Cả hai viết lại bằng PyTorch thuần.' },
+    { label: 'An toàn', value: 'Kiểm số điểm từng file với CVAT trước khi chạy; từ chối đẩy vào job đã có nhãn; trọng số kiểm SHA-256.' },
+  ],
+  steps: [
+    { title: 'Phát hiện', description: 'CenterPoint chạy trên từng lượt quét, giữ box theo ngưỡng điểm từng nhóm lớp.' },
+    { title: 'Ước lượng chuyển động xe', description: 'Căn các điểm trên mặt đất giữa hai lượt quét liên tiếp, rồi nối box thành track trong hệ tọa độ của lượt quét đầu.' },
+    { title: 'Làm mượt track', description: 'Mỗi track một kích thước (trung vị có trọng số), yaw theo hướng di chuyển, lấp khoảng trống tới 5 frame.' },
+    { title: 'Lọc và đẩy lên CVAT', description: 'Giữ track đủ điểm và nằm trong tầm guideline; cắt track khi vật thể rời tầm; đẩy lên job với source=auto.' },
+  ],
+} as const;
 
 export interface Member {
   name: string;
@@ -215,7 +171,7 @@ export interface TaskResult {
   source: string;
 }
 
-/** Số liệu theo tác vụ từ README / UPDATE_LOG của temptool @ 7792bea (nhóm tự đo). */
+/** Số liệu lidar3d từ README / UPDATE_LOG của temptool @ 7792bea (nhóm tự đo). */
 export const taskResults: TaskResult[] = [
   {
     task: 'lidar3d (mặc định)',
@@ -254,84 +210,6 @@ export const taskResults: TaskResult[] = [
     sample: '75 cảnh (nửa test của nuScenes val)',
     source: 'README',
   },
-  {
-    task: 'seg',
-    result: '162 đa giác trên ảnh regression; đẩy lên job 1020 và đọc lại từ máy chủ; lớp rider/scooter lấy theo detector (đo trên 70 ảnh)',
-    sample: 'Ảnh regression offline; 70 ảnh cho phần rider/scooter',
-    source: 'README, bảng Task coverage',
-  },
-  {
-    task: 'segmask',
-    result: '86 mask, 15 lớp; CVAT giải mã lại bằng chính code của CVAT cho cùng mảng điểm ảnh',
-    sample: '3 ảnh, CVAT local',
-    source: 'README, bảng Task coverage',
-  },
-  {
-    task: 'bbox',
-    result: '52 box; 16 box được đánh dấu cần xem lại, kiểm bằng mắt thì 15 trong số đó đúng',
-    sample: '3 ảnh',
-    source: 'README, bảng Task coverage',
-  },
-  {
-    task: 'tracking',
-    result: '10 định danh; đẩy lên CVAT local và xác minh qua export',
-    sample: '20 frame',
-    source: 'README, bảng Task coverage',
-  },
-  {
-    task: 'pose',
-    result: 'Khớp model không thấy được để trống; 0 người trên ảnh đối chứng không có người',
-    sample: '2 người (regression offline)',
-    source: 'README, bảng Task coverage',
-  },
-  {
-    task: 'skeleton',
-    result: '2 người, 71% khớp thấy được; đẩy lên CVAT local và xem hiển thị',
-    sample: '4 ảnh',
-    source: 'README, bảng Task coverage',
-  },
-  {
-    task: 'face',
-    result: '478 điểm mốc đặt đúng mắt, mày, mũi, miệng, hàm; 0 trên ảnh đối chứng',
-    sample: '2 mặt (regression offline)',
-    source: 'README, bảng Task coverage',
-  },
-  {
-    task: 'faceskel',
-    result: '7 vùng, 50 điểm; lệch trung bình 6,9 px so với mặt tham chiếu của job tuần 2',
-    sample: '7 mặt tham chiếu (job 2007)',
-    source: 'README, bảng Task coverage',
-  },
-  {
-    task: 'hand',
-    result: 'Tìm được 4 trên 5 bàn tay thấy được, 2 trong số đó được đánh dấu cần xem lại',
-    sample: '5 bàn tay',
-    source: 'README, bảng Task coverage',
-  },
-  {
-    task: 'lane',
-    result: '8 đường gấp khúc bám theo vạch kẻ (kiểm bằng ảnh chồng lớp); không đoán loại vạch',
-    sample: '1 frame dashcam',
-    source: 'README, bảng Task coverage',
-  },
-  {
-    task: 'drivable',
-    result: '16,0% điểm ảnh được tô là vùng lái được, ảnh chồng lớp khớp làn đường phía trước',
-    sample: '1 frame dashcam',
-    source: 'README, bảng Task coverage',
-  },
-  {
-    task: 'cuboid3d',
-    result: 'Đẩy lên CVAT local và xem hiển thị; chỉ bố cục 2D trên ảnh',
-    sample: '4 cuboid (regression offline)',
-    source: 'README, bảng Task coverage',
-  },
-  {
-    task: 'Cả 13 tác vụ',
-    result: '680 test pass; 20 ca regression offline cho ra kết quả khớp bản lưu',
-    sample: '20 ca regression',
-    source: 'UPDATE_LOG, chạy ngày 10/12',
-  },
 ];
 
 export interface CommandBlock {
@@ -352,13 +230,6 @@ export const commands: CommandBlock[] = [
     code: `git clone ${tool.githubUrl}.git
 cd temptool
 pip install -r requirements.txt`,
-  },
-  {
-    id: 'huong-dan',
-    title: 'Chế độ hướng dẫn và danh sách tác vụ',
-    shell: 'bash',
-    code: `python annotate.py
-python annotate.py --tasks`,
   },
   {
     id: 'chay-thu-lidar3d',
@@ -415,14 +286,12 @@ export const video = {
 
 export const limits = {
   summary:
-    'Output của tool là bản nháp: người gán nhãn vẫn phải duyệt và sửa trước khi dùng. Mọi số liệu trên trang do nhóm tự đo trên mẫu nhỏ (40 frame trên CVAT, 404 khung nuScenes mini, nửa test 75 cảnh nuScenes val; các tác vụ 2D phần lớn chỉ đo trên 1–20 ảnh hoặc frame), chưa phải đánh giá độc lập.',
+    'Output của tool là bản nháp: người gán nhãn vẫn phải duyệt và sửa trước khi dùng. Mọi số liệu trên trang do nhóm tự đo trên mẫu nhỏ (40 frame trên CVAT, 404 khung nuScenes mini, nửa test 75 cảnh nuScenes val), chưa phải đánh giá độc lập.',
   tool: [
     'Xe tải dài 10–15 m: tool để người gán vẽ (quyết định ngày 10/12).',
-    'face ra 478 điểm trong khi hướng dẫn gán nhãn cần 98; mặt nhỏ không tìm được.',
-    'lane chỉ có hình học, không đoán được loại vạch — phải truyền --lane-label.',
-    'cuboid3d chỉ làm bố cục 2D trên ảnh; --hfov là giá trị ước đoán.',
-    'Khoảng một nửa mảnh seg nhỏ bị sai và chưa có tín hiệu nào để lọc riêng chúng.',
-    'Phản chiếu trên kính có thể thành vạch kẻ làn giả.',
+    'Chế độ mặc định không ghi lớp xe hai bánh (two_wheels); chỉ --lidar-bevfusion mới ghi.',
+    'Đánh giá bằng mắt chỉ làm trên job 2801 (2 sequence, 40 frame).',
+    'Model học trên LiDAR nuScenes; dữ liệu cảm biến khác có thể cho kết quả kém hơn.',
     'Trọng số fine-tune từ nuScenes là phi thương mại nên không có trong repo và không công bố trên trang.',
   ],
   measurement: [

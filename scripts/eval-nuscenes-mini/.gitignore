@@ -1,0 +1,9 @@
+# Đầu ra và tệp tải về khi chạy lại đánh giá — không đưa vào git.
+temptool/
+*.pth
+results.json
+metrics.csv
+S3.md
+demo.html
+*.png
+demo.mp4

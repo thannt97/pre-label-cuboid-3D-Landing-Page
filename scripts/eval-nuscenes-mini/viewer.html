@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf-8><title>LiDAR 3D · scene-0061</title>
+<style>
+body{margin:0;background:#070f1c;color:#eef4ff;font:15px Segoe UI;overflow:hidden}canvas{touch-action:none;cursor:grab}header,footer{position:absolute;left:0;right:0;display:flex;align-items:center;gap:20px;background:#101b2b;padding:15px 26px;flex-wrap:wrap}header{top:0;border-bottom:1px solid #26384a}footer{bottom:0;border-top:1px solid #26384a}b{font-size:20px}small{color:#9baec8;letter-spacing:1px}button{background:#23374f;color:white;border:none;border-radius:6px;padding:9px 15px;cursor:pointer}input{accent-color:#42efc1;vertical-align:middle}label{cursor:pointer;font-weight:600}#bar{flex:1}#msg{position:absolute;left:28px;top:100px;pointer-events:none;font-size:20px;font-weight:600;text-shadow:0 2px 4px black}
+</style>
+<canvas id="view"></canvas>
+<header><div style="margin-right:auto"><b>LiDAR 3D　/　Cuboid</b><br><small>nuScenes mini　·　scene-0061　·　CenterPoint</small></div>
+<label style="color:#42efc1"><input type=checkbox id=pred checked> Output auto-annotate　<span id=np></span></label>
+<label style="color:#ffb452"><input type=checkbox id=truth style="accent-color:#ffb452"> Ground truth　<span id=ng></span></label>
+<button onclick="pitch=1.571;angle=0;draw()">Nhìn từ trên</button><button onclick="resetView()">Đặt lại</button></header>
+<div id=msg></div>
+<footer><button id=play>▶ Phát</button><span id=num></span><input id=bar type=range min=0 max=38 value=0><small>Kéo xoay · Shift + kéo di chuyển · Cuộn thu phóng</small></footer>
+<script>
+const frames=DATA_HERE,ctx=view.getContext('2d')
+let angle,pitch,zoom,X,Y,timer
+function resetView(){angle=-.38;pitch=.54;zoom=1;X=Y=0;draw()}
+function draw(){
+ const w=view.width=innerWidth,h=view.height=innerHeight,f=frames[+bar.value],s=Math.min(w/56,h/32)*zoom,c=Math.cos(angle),a=Math.sin(angle),u=Math.sin(pitch),v=Math.cos(pitch)
+ const P=(x,y,z)=>[w/2+X+s*(x*c-y*a),h*.55+Y-s*((x*a+y*c)*u+z*v)]
+ num.textContent='Khung '+String(+bar.value+1).padStart(2,'0')+' / 39'
+ np.textContent=f.pred.length;ng.textContent=f.gt.length
+ function line(A,B){ctx.moveTo(...A);ctx.lineTo(...B)}
+ ctx.strokeStyle='#162336';ctx.beginPath()
+ for(let i=-60;i<=60;i+=5){line(P(i,-60,-1.8),P(i,60,-1.8));line(P(-60,i,-1.8),P(60,i,-1.8))}ctx.stroke()
+ let p=f.p??=new Int16Array(Uint8Array.from(atob(f.points),x=>x.charCodeAt(0)).buffer)
+ for(let i=0;i<p.length;i+=3){let z=p[i+2]/100,[x,y]=P(p[i]/100,p[i+1]/100,z)
+ ctx.fillStyle=z< -1.4?'#415b78':z<0?'#87aace':'#d7e9ff';ctx.fillRect(x,y,1.7,1.7)}
+ let tags=[]
+ function boxes(list,color,gt){
+ ctx.strokeStyle=color;ctx.lineWidth=gt?1.6:1.8;ctx.setLineDash(gt?[6,3]:[])
+ for(let b of list){
+ let [x,y,z]=b.centre,[l,d,H]=b.size,C=Math.cos(b.yaw),S=Math.sin(b.yaw),q=[]
+ for(let k of [-1,1])for(let [i,j] of [[1,1],[-1,1],[-1,-1],[1,-1]])q.push(P(x+(i*l*C-j*d*S)/2,y+(i*l*S+j*d*C)/2,z+k*H/2))
+ ctx.beginPath();for(let i=0;i<4;i++){let j=(i+1)%4;line(q[i],q[j]);line(q[i+4],q[j+4]);line(q[i],q[i+4])}ctx.stroke()
+ if(!gt&&tags.length<6){
+ let [A,B]=P(x,y,z+H/2);B=Math.min(...q.map(t=>t[1]))-8
+ if(A>95&&A<w-95&&B>157&&B<h-105&&tags.every(t=>Math.abs(t[0]-A)>153||Math.abs(t[1]-B)>60))tags.push([A,B,b.label+' '+Math.round(b.score*100)+'%'])
+ }}
+ }
+ if(truth.checked)boxes(f.gt,'#ffb452',true)
+ if(pred.checked)boxes(f.pred,'#42efc1',false)
+ ctx.font='600 14px Segoe UI';ctx.textAlign='center'
+ for(let [x,y,t] of tags){let W=ctx.measureText(t).width+16;ctx.fillStyle='#092c2c';ctx.fillRect(x-W/2,y-18,W,25);ctx.fillStyle='#76ffdd';ctx.fillText(t,x,y)}
+}
+view.onpointerdown=e=>view.setPointerCapture(e.pointerId)
+view.onpointermove=e=>{if(e.buttons){if(e.shiftKey){X+=e.movementX;Y+=e.movementY}else{angle+=e.movementX*.006;pitch=Math.max(.08,Math.min(1.571,pitch+e.movementY*.006))}draw()}}
+view.onwheel=e=>{zoom=Math.min(8,Math.max(.32,zoom*Math.exp(-e.deltaY*.001)));draw()}
+play.onclick=()=>{if(timer){clearInterval(timer);timer=null;play.textContent='▶ Phát'}else{play.textContent='Ⅱ Dừng';timer=setInterval(()=>{bar.value=(+bar.value+1)%39;draw()},500)}}
+onresize=bar.oninput=pred.onchange=truth.onchange=draw;resetView()
+</script>

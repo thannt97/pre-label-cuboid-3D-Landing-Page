@@ -5,9 +5,10 @@ label: "Epic PRD"
 version: 1.2.0
 status: final
 created: "2026-12-12"
-updated: "2026-12-12"
+updated: "2026-12-13"
 sources:
-  - "https://github.com/lto7777777/temptool (README, đọc 2026-12-12)"
+  - "https://github.com/lto7777777/temptool (README, đọc 2026-12-12; README, UPDATE_LOG, requirements, tasks.json @ 7792bea, đọc 2026-12-13)"
+  - "D:\\demo 3D (S3.md, metrics.csv, demo.mp4, ảnh minh họa; đọc 2026-12-13)"
 ---
 
 # Landing page giới thiệu tool gán nhãn tự động cuboid 3D
@@ -55,7 +56,7 @@ sources:
 1. Cô Lan (giảng viên) mở link trang từ bài nộp của nhóm. Màn hình đầu hiện tên tool, một câu mô tả và demo 3D đang phát cảnh LiDAR có cuboid. (REQ-01, REQ-02, REQ-04)
 2. Cô cuộn xuống phần "Cách hoạt động": job CVAT → tool tạo bản nháp → người duyệt và sửa → đẩy lại CVAT. (REQ-10)
 3. Cô lướt lưới 13 tác vụ, mỗi tác vụ có tên, một câu và ảnh kết quả. (REQ-08)
-4. Cô xem bảng kết quả: ví dụ `lidar3d` tạo 111 track, 914 cuboid trên job 2801 (40 frame), kèm ghi chú "nhóm tự đo". (REQ-09, REQ-20)
+4. Cô xem bảng kết quả: ví dụ `lidar3d` mặc định tạo 73 track trên job 2801 (40 frame), kèm ghi chú "nhóm tự đo". (REQ-09, REQ-20)
 5. **Giá trị:** cô hiểu tool làm gì và làm tốt đến đâu, rồi bấm vào repo GitHub để xem code. (REQ-13)
 
 **UJ-2 — Giảng viên tự xem kỹ demo 3D.**
@@ -65,7 +66,7 @@ sources:
 - *Nhánh khác:* máy không hỗ trợ WebGL → trang hiện ảnh tĩnh và video thay cho demo. (REQ-06)
 
 **UJ-3 — Giảng viên kiểm chứng tool chạy thật.**
-1. Cô xem video demo quay tool chạy trên CVAT. (REQ-12, REQ-16)
+1. Cô xem video kết quả của tool. (REQ-12, REQ-16)
 2. Cô sao chép lệnh cài đặt và lệnh chạy mẫu để thử. (REQ-11)
 3. Cô đọc phần "Giới hạn": kết quả là bản nháp cần người duyệt, số liệu đo trên mẫu nhỏ. (REQ-20)
 
@@ -85,7 +86,7 @@ sources:
 - **REQ-09 — Bảng kết quả:** Trang shall hiển thị bảng kết quả theo tác vụ, mỗi dòng có số liệu, kích thước mẫu và nguồn đo.
 - **REQ-10 — Cách hoạt động:** Trang shall hiển thị sơ đồ quy trình từ job CVAT đến bản nháp, người duyệt và đẩy lại CVAT.
 - **REQ-11 — Chạy thử:** Trang shall hiển thị lệnh cài đặt và lệnh chạy mẫu, mỗi lệnh có nút sao chép.
-- **REQ-12 — Video demo:** Trang shall nhúng một video quay tool chạy trên CVAT.
+- **REQ-12 — Video demo:** Trang shall nhúng một video kết quả của tool, kèm mô tả đúng video thể hiện gì (cập nhật 2026-12-13: video hiện có là bản render kết quả `lidar3d` trên nuScenes mini, không quay thao tác trên CVAT).
 - **REQ-13 — Liên kết GitHub:** Trang shall hiển thị liên kết tới repo GitHub ở màn hình đầu và ở cuối trang.
 - **REQ-14 — Thành viên nhóm:** Trang shall hiển thị tên, MSSV và phần việc của từng thành viên nhóm.
 - **REQ-15 — Nhiều kích thước màn hình:** Trang shall hiển thị đủ nội dung, không cuộn ngang, ở chiều rộng từ 360 px đến 1920 px.
@@ -119,7 +120,7 @@ sources:
 |---|---|---|---|
 | Repo [temptool](https://github.com/lto7777777/temptool) | Liên kết, tên tác vụ, lệnh chạy, số liệu từ README | Nhóm | Liên kết vẫn hiện; số liệu lấy từ bản README đã đọc |
 | Dữ liệu demo (point cloud + cuboid export từ CVAT) | Một cảnh LiDAR đã tính sẵn, chuyển sang định dạng demo 3D đọc được | Nhóm | Demo hiện ảnh xem trước (REQ-07) |
-| Nơi lưu video (YouTube hoặc tương tự) | Video tool chạy trên CVAT | Nhóm | Hiện liên kết trực tiếp (REQ-16) |
+| Nơi lưu video (YouTube hoặc tương tự) | Video kết quả của tool | Nhóm | Hiện liên kết trực tiếp (REQ-16) |
 | Cloudflare Pages | Phục vụ trang tĩnh | Nhóm | Không có trang |
 
 ## Product specifics
@@ -166,3 +167,15 @@ Không còn mục nào chưa được phủ.
 - **OQ-5 — Tên môn học và lớp** ghi ở chân trang. Chủ: nhóm. Cần trước S1.
 - **OQ-6 — License của repo:** Repo chưa có license; có thêm trước khi công khai trang không? Chủ: nhóm. Không chặn REQ nào.
 - **OQ-7 — Ảnh cho 13 tác vụ:** Nhóm có sẵn ảnh kết quả cho từng tác vụ chưa? Chủ: nhóm. Cần trước S1. Chặn: REQ-08.
+
+**Cập nhật 2026-12-13** — đối chiếu repo temptool `7792bea` và thư mục `D:\demo 3D`; chi tiết và số liệu trong [`nguon-s3.md`](../nguon-s3.md).
+
+| Câu hỏi | Trạng thái | Ghi chú |
+|---|---|---|
+| OQ-1 | Còn mở | Repo không có rubric hay đề bài, chỉ nhắc guideline tuần 2, tuần 3 và Day 11. |
+| OQ-2 | Trả lời một phần | Demo S2 dùng job 34 (task D26-N53-P1-01, CVAT local). Dữ liệu tuần 3 là nuScenes, license CC BY-NC-SA 4.0: công bố được nếu phi thương mại, ghi nguồn, giữ cùng license. Chưa xác nhận job 34 có phải dữ liệu nuScenes không. |
+| OQ-3 | Trả lời | Dùng `D:\demo 3D\demo.mp4` (27 giây, lidar3d trên nuScenes mini scene-0061). Video là bản render kết quả, không quay thao tác trên CVAT — mô tả trên trang phải nói đúng như vậy (xem REQ-12). |
+| OQ-4 | Trả lời một phần | Tên và MSSV đã điền ở commit `dd5340f`. Repo chỉ có một tài khoản commit, nên phần việc từng người vẫn cần nhóm cung cấp. |
+| OQ-5 | Còn mở | Lớp/nhóm: Nhóm T055. Tên môn học chưa có. |
+| OQ-6 | Còn mở | Xác nhận repo chưa có file LICENSE. |
+| OQ-7 | Trả lời một phần | Repo không có ảnh (thư mục `fixtures/` không được commit). Có ảnh cho `lidar3d` từ `D:\demo 3D` (`input.png`, `output.png`, `compare.png`); 12 tác vụ còn lại vẫn thiếu. |

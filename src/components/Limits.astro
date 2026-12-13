@@ -1,0 +1,25 @@
+---
+import { limits } from '../data/site';
+---
+
+<section id="gioi-han" class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h2 class="text-3xl font-bold text-white">Giới hạn</h2>
+    <p class="mt-4 rounded-lg border border-accent bg-surface p-5 text-slate-200">{limits.summary}</p>
+
+    <div class="mt-8 grid gap-6 md:grid-cols-2">
+      <div class="rounded-lg border border-line bg-surface p-5">
+        <h3 class="font-semibold text-white">Tool chưa làm được</h3>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-400">
+          {limits.tool.map((l) => <li>{l}</li>)}
+        </ul>
+      </div>
+      <div class="rounded-lg border border-line bg-surface p-5">
+        <h3 class="font-semibold text-white">Cách đọc số liệu</h3>
+        <ul class="mt-3 list-disc space-y-2 pl-5 text-sm text-slate-400">
+          {limits.measurement.map((l) => <li>{l}</li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

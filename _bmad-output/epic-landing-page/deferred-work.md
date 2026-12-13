@@ -15,3 +15,18 @@
 - source_plan: `_bmad-output/epic-landing-page/plan-s2-demo-3d.md`
   summary: Nạp lớp "Output auto-annotate" khi người dùng gửi id job đã chạy tool — chạy `python scripts/export_demo.py --job <id> --layer tool`.
   evidence: Người dùng chọn phương án hai lớp; lớp tool chưa có dữ liệu.
+- source_plan: `_bmad-output/epic-landing-page/plan-s3-bang-chung-ket-qua.md`
+  summary: Đo KR-1 (REQ-18) — thử trang với 2 người chưa biết tool, bấm giờ trả lời đúng 3 câu kiểm tra, ghi kết quả.
+  evidence: Cần người thật; plan S3 cấm bịa số đo.
+- source_plan: `_bmad-output/epic-landing-page/plan-s3-bang-chung-ket-qua.md`
+  summary: Đo KR-2 (REQ-17) — chạy Lighthouse mobile trên bản deploy Cloudflare Pages và ghi điểm Performance.
+  evidence: Cần bản deploy; plan S3 không deploy, không chạy Lighthouse.
+- source_plan: `_bmad-output/epic-landing-page/plan-s3-bang-chung-ket-qua.md`
+  summary: Nén `public/s3/demo.mp4` (20,8 MB, crf 17) hoặc chuyển lên YouTube nếu KR-2 hay dung lượng deploy cần.
+  evidence: Đang dưới giới hạn 25 MiB/file của Cloudflare và tải lười (`preload="none"`), nhưng nặng khi người xem bấm phát.
+- source_plan: `_bmad-output/epic-landing-page/plan-s3-bang-chung-ket-qua.md`
+  summary: Ảnh kết quả cho 12 tác vụ còn lại (OQ-7) — thêm vào `public/` và trường `image` trong `src/data/site.ts`.
+  evidence: Repo temptool không commit `fixtures/`; S3 chỉ có ảnh cho `lidar3d`.
+- source_plan: `_bmad-output/epic-landing-page/plan-s3-bang-chung-ket-qua.md`
+  summary: Để repo `thannt97/pre-label-cuboid-3D-Landing-Page` ở chế độ public (hoặc đổi `siteRepoUrl`) để lệnh tái lập nuScenes mini trên trang chạy được với người ngoài.
+  evidence: Lệnh "Tái lập đánh giá nuScenes mini" clone repo này; repo private thì `git clone` thất bại.

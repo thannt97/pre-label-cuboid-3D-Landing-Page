@@ -1,0 +1,159 @@
+---
+import { evalMini, nuscenesAttribution, taskResults, toolCommit, tool } from '../data/site';
+
+const int = new Intl.NumberFormat('vi-VN');
+const pct = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const ms = new Intl.NumberFormat('vi-VN', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+const t = evalMini.total;
+
+const summary = [
+  { label: 'Precision', value: `${pct.format(t.precision)}%` },
+  { label: 'Recall', value: `${pct.format(t.recall)}%` },
+  { label: 'F1', value: `${pct.format(t.f1)}%` },
+  { label: 'Trung vị / khung', value: `${ms.format(t.medianMs)} ms` },
+];
+
+const th = 'px-3 py-2 text-left font-semibold whitespace-nowrap text-slate-300';
+const td = 'px-3 py-2 whitespace-nowrap tabular-nums';
+---
+
+<section id="ket-qua" class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h2 class="text-3xl font-bold text-white">Kết quả</h2>
+    <p class="mt-2 text-slate-400">
+      Tất cả số liệu dưới đây do <strong class="text-slate-200">nhóm tự đo</strong>, mỗi số ghi kèm kích thước mẫu và
+      nguồn đo. Hai bộ số dùng dữ liệu, trọng số và cách tính khác nhau nên để ở hai bảng riêng.
+    </p>
+
+    <!-- Bộ 1: nuScenes mini -->
+    <div class="mt-10">
+      <h3 class="text-xl font-semibold text-white">1. {evalMini.title}</h3>
+      <ul class="mt-3 list-disc space-y-1 pl-5 text-sm text-slate-400">
+        {evalMini.setup.map((s) => <li>{s}</li>)}
+      </ul>
+
+      <div class="mt-6 grid gap-4 lg:grid-cols-[3fr_2fr]">
+        <figure class="overflow-hidden rounded-lg border border-line bg-surface">
+          <img
+            src="/s3/compare.jpg"
+            alt="Khung đầu scene-0061: hộp xanh là dự đoán của tool, nét cam đứt là nhãn chuẩn nuScenes"
+            width="1440"
+            height="810"
+            loading="lazy"
+            class="aspect-video w-full object-cover"
+          />
+          <figcaption class="p-3 text-xs text-slate-400">
+            Khung đầu scene-0061: hộp xanh là dự đoán, nét cam đứt là nhãn chuẩn. {nuscenesAttribution.text}
+          </figcaption>
+        </figure>
+
+        <div class="rounded-lg border border-accent bg-surface p-5">
+          <p class="text-sm text-slate-400">
+            Tổng trên <strong class="text-slate-200">{int.format(t.frames)} khung</strong> (10 cảnh),{' '}
+            {int.format(t.gt)} nhãn chuẩn, {int.format(t.output)} hộp dự đoán — nhóm tự đo.
+          </p>
+          <dl class="mt-4 grid grid-cols-2 gap-4">
+            {
+              summary.map((s) => (
+                <div>
+                  <dt class="text-xs text-slate-500">{s.label}</dt>
+                  <dd class="text-2xl font-bold text-accent tabular-nums">{s.value}</dd>
+                </div>
+              ))
+            }
+          </dl>
+          <p class="mt-4 text-xs text-slate-500">{evalMini.method}</p>
+        </div>
+      </div>
+
+      <div class="mt-6 overflow-x-auto rounded-lg border border-line" tabindex="0" aria-label="Bảng kết quả 10 cảnh nuScenes mini, cuộn ngang được">
+        <table class="w-full text-sm">
+          <caption class="sr-only">Kết quả lidar3d theo từng cảnh nuScenes mini (nhóm tự đo)</caption>
+          <thead class="bg-surface-raised">
+            <tr>
+              <th scope="col" class={th}>Cảnh</th>
+              <th scope="col" class={th}>Khung</th>
+              <th scope="col" class={th}>Nhãn chuẩn</th>
+              <th scope="col" class={th}>Dự đoán</th>
+              <th scope="col" class={th}>TP</th>
+              <th scope="col" class={th}>FP</th>
+              <th scope="col" class={th}>FN</th>
+              <th scope="col" class={th}>Precision</th>
+              <th scope="col" class={th}>Recall</th>
+              <th scope="col" class={th}>F1</th>
+              <th scope="col" class={th}>Trung vị (ms)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line">
+            {
+              [...evalMini.rows, t].map((r) => {
+                const isTotal = r === t;
+                return (
+                  <tr class:list={[isTotal ? 'bg-surface-raised font-semibold text-white' : 'text-slate-300']}>
+                    <th scope="row" class={`${td} text-left font-mono`}>{r.scene}</th>
+                    <td class={td}>{int.format(r.frames)}</td>
+                    <td class={td}>{int.format(r.gt)}</td>
+                    <td class={td}>{int.format(r.output)}</td>
+                    <td class={td}>{int.format(r.tp)}</td>
+                    <td class={td}>{int.format(r.fp)}</td>
+                    <td class={td}>{int.format(r.fn)}</td>
+                    <td class={td}>{pct.format(r.precision)}%</td>
+                    <td class={td}>{pct.format(r.recall)}%</td>
+                    <td class={td}>{pct.format(r.f1)}%</td>
+                    <td class={td}>{ms.format(r.medianMs)}</td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-xs text-slate-500">
+        Nguồn: nhóm tự đo với temptool {toolCommit}. Script tái lập trong{' '}
+        <code class="text-slate-400">{evalMini.scriptPath}</code> của repo trang này (xem phần Chạy thử).
+      </p>
+    </div>
+
+    <!-- Bộ 2: README / UPDATE_LOG của temptool -->
+    <div class="mt-12">
+      <h3 class="text-xl font-semibold text-white">2. Số liệu theo tác vụ từ repo tool</h3>
+      <p class="mt-2 text-sm text-slate-400">
+        Chép từ README và UPDATE_LOG của{' '}
+        <a
+          href={`${tool.githubUrl}/tree/${toolCommit}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-accent hover:underline">temptool {toolCommit}</a
+        >; lidar3d mặc định ở đây dùng trọng số fine-tune (không công bố), khác với bảng 1; các dòng thử nghiệm và --lidar-bevfusion dùng cấu hình ghi ngay trong dòng. Nhóm tự đo.
+      </p>
+
+      <div class="mt-4 overflow-x-auto rounded-lg border border-line" tabindex="0" aria-label="Bảng số liệu theo tác vụ, cuộn ngang được">
+        <table class="w-full min-w-[36rem] text-sm">
+          <caption class="sr-only">Số liệu theo tác vụ từ README và UPDATE_LOG của temptool (nhóm tự đo)</caption>
+          <thead class="bg-surface-raised">
+            <tr>
+              <th scope="col" class={th}>Tác vụ</th>
+              <th scope="col" class="px-3 py-2 text-left font-semibold text-slate-300">Kết quả</th>
+              <th scope="col" class="px-3 py-2 text-left font-semibold text-slate-300">Mẫu</th>
+              <th scope="col" class="px-3 py-2 text-left font-semibold text-slate-300">Nguồn</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-line align-top text-slate-300">
+            {
+              taskResults.map((r) => (
+                <tr>
+                  <th scope="row" class="w-40 px-3 py-2 text-left font-mono text-xs font-normal text-accent">
+                    {r.task}
+                  </th>
+                  <td class="px-3 py-2">{r.result}</td>
+                  <td class="px-3 py-2">{r.sample}</td>
+                  <td class="px-3 py-2 text-slate-400">Nhóm tự đo — {r.source}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>

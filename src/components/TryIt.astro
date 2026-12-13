@@ -1,0 +1,68 @@
+---
+import { commands, tool } from '../data/site';
+---
+
+<section id="chay-thu" class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h2 class="text-3xl font-bold text-white">Chạy thử</h2>
+    <p class="mt-2 text-slate-400">
+      Lệnh lấy từ README của{' '}
+      <a href={tool.githubUrl} target="_blank" rel="noopener noreferrer" class="text-accent hover:underline">temptool</a>.
+      Thay <code class="text-accent">&lt;job-id&gt;</code> và <code class="text-accent">&lt;MSSV&gt;</code> bằng giá trị của bạn; trang không ghi địa chỉ máy chủ CVAT, mật khẩu hay API key.
+    </p>
+
+    <div class="mt-8 grid gap-4 lg:grid-cols-2">
+      {
+        commands.map((c) => (
+          <div
+            data-command={c.id}
+            class:list={['flex min-w-0 flex-col rounded-lg border border-line bg-surface', c.code.split('\n').length > 3 && 'lg:col-span-2']}
+          >
+            <div class="flex items-center justify-between gap-3 border-b border-line px-4 py-2">
+              <h3 class="text-sm font-semibold text-white">
+                {c.title} <span class="ml-1 font-mono text-xs font-normal text-slate-500">{c.shell}</span>
+              </h3>
+              <button
+                type="button"
+                data-copy
+                class="shrink-0 rounded-md border border-line px-3 py-1 text-xs font-medium text-slate-200 transition hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                Sao chép
+              </button>
+            </div>
+            <pre class="p-4 text-sm leading-relaxed whitespace-pre-wrap text-slate-200"><code>{c.code}</code></pre>
+            {c.note && <p class="mt-auto border-t border-line px-4 py-2 text-xs text-slate-500">{c.note}</p>}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  // Nút sao chép: chép textContent của <code> trong khối; clipboard bị chặn thì chọn sẵn để chép tay.
+  const LABEL = 'Sao chép';
+  for (const button of document.querySelectorAll<HTMLButtonElement>('[data-copy]')) {
+    let timer: number | undefined;
+    button.addEventListener('click', async () => {
+      const code = button.closest('[data-command]')?.querySelector('code');
+      if (!code) return;
+      let delay = 2000;
+      try {
+        if (!navigator.clipboard) throw new Error('no clipboard');
+        await navigator.clipboard.writeText(code.textContent ?? '');
+        button.textContent = 'Đã chép';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(code);
+        const selection = window.getSelection();
+        selection?.removeAllRanges();
+        selection?.addRange(range);
+        button.textContent = 'Chọn và chép tay';
+        delay = 5000;
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => (button.textContent = LABEL), delay);
+    });
+  }
+</script>

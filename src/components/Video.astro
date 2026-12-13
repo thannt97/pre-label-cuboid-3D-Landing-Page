@@ -1,0 +1,51 @@
+---
+import { nuscenesAttribution, video } from '../data/site';
+---
+
+<section id="video-demo" class="border-t border-line">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <h2 class="text-3xl font-bold text-white">Video demo</h2>
+    <p class="mt-2 text-slate-400">{video.caption}</p>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-[3fr_1fr]">
+      <div>
+        <!-- preload="none": chỉ tải poster, video tải khi người xem bấm phát. -->
+        <video
+          controls
+          preload="none"
+          playsinline
+          poster={video.poster}
+          width={video.width}
+          height={video.height}
+          class="aspect-video w-full rounded-lg border border-line bg-black"
+        >
+          <source src={video.src} type="video/mp4" />
+          Trình duyệt không phát được video. <a href={video.src}>Mở video trực tiếp</a>.
+        </video>
+        <p class="mt-3 text-sm">
+          <a href={video.src} target="_blank" rel="noopener" class="font-medium text-accent hover:text-accent-strong hover:underline">
+            Mở video trực tiếp
+          </a>
+          <span class="text-slate-500"> ({video.sizeLabel})</span>
+        </p>
+      </div>
+
+      <div>
+        <h3 class="font-semibold text-white">Dòng thời gian</h3>
+        <ol class="mt-3 space-y-2 text-sm">
+          {
+            video.timeline.map((s) => (
+              <li class="flex gap-3">
+                <span class="w-20 shrink-0 font-mono text-accent tabular-nums">{s.at}</span>
+                <span class="text-slate-300">{s.label}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="mt-4 text-xs text-slate-500">
+          {nuscenesAttribution.text}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

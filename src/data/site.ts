@@ -1,7 +1,4 @@
 // Một chỗ duy nhất để sửa nội dung trang.
-// Mục nào còn ghi "Đang cập nhật" là placeholder — nhóm thay khi có thông tin thật.
-
-export const PENDING = 'Đang cập nhật';
 
 export const tool = {
   name: 'auto-annotate',
@@ -12,8 +9,40 @@ export const tool = {
 } as const;
 
 export const course = {
-  name: `Môn học: ${PENDING}`,
   className: 'Nhóm T055',
+} as const;
+
+/** Phần "Vì sao cần tool" — mọi số liệu có nguồn trong `_bmad-output/epic-landing-page/nguon-s3.md`. */
+export const whyTool = {
+  intro:
+    'Gán cuboid 3D trên LiDAR tốn nhiều công: mỗi vật thể cần một hộp có vị trí, kích thước và hướng trong không gian, ở từng frame.',
+  reasons: [
+    {
+      title: 'Mỗi frame hàng chục cuboid',
+      description:
+        'Chỉ riêng cảnh scene-0061 của nuScenes mini đã có 3.333 cuboid nhãn chuẩn trên 39 khung, trung bình khoảng 85 cuboid mỗi khung.',
+    },
+    {
+      title: 'Cuboid phải thành track',
+      description:
+        'Guideline yêu cầu track qua các frame theo 8 lớp và giới hạn tầm theo lớp (xe 50 m, người và xe hai bánh 40 m, rào chắn 30 m). Vẽ tay phải tự giữ cùng định danh và kích thước cho một vật thể qua mọi frame.',
+    },
+    {
+      title: 'Sửa bản nháp thay vì vẽ từ đầu',
+      description:
+        'Tool đưa lên CVAT các track đã có một kích thước cho mỗi vật thể, hướng theo chiều di chuyển và khoảng trống đã lấp; người gán nhãn chỉ duyệt, sửa và bổ sung.',
+    },
+  ],
+  effort: {
+    title: 'Số thao tác để có bộ nhãn hoàn chỉnh',
+    rows: [
+      { label: 'Vẽ tay từ đầu', value: 31643, note: 'mốc so sánh' },
+      { label: 'Sửa từ output lidar3d mặc định', value: 32286, note: '+2,0% so với vẽ tay' },
+      { label: 'Sửa từ output --lidar-bevfusion', value: 28928, note: '−8,6% so với vẽ tay' },
+    ],
+    caption:
+      'Nhóm tự đo trên nửa test 75 cảnh nuScenes val (UPDATE_LOG temptool 7792bea). Đây là số thao tác tối thiểu máy tính ra cho một người không làm thừa thao tác nào, chưa phải bài đo bấm giờ với người gán nhãn. Bản mặc định hiện chưa giảm được số thao tác; cấu hình --lidar-bevfusion giảm 8,6%.',
+  },
 } as const;
 
 export interface Step {

@@ -127,7 +127,7 @@ sources:
 
 ### Nội dung và giọng văn
 
-- **Thứ tự các phần:** Màn hình đầu (tên, mô tả, demo 3D, nút GitHub) → Cách hoạt động → Tác vụ pre-label cuboid 3D → Kết quả → Video demo → Chạy thử → Giới hạn → Nhóm → Chân trang (GitHub, môn học).
+- **Thứ tự các phần:** Màn hình đầu (tên, mô tả, demo 3D, nút GitHub) → Vì sao cần tool → Cách hoạt động → Tác vụ pre-label cuboid 3D → Kết quả → Video demo → Chạy thử → Giới hạn → Nhóm → Chân trang (GitHub, tên nhóm, ghi nguồn nuScenes).
 - **Giọng văn:** kỹ thuật, ngắn gọn, trung thực; không phóng đại, mọi số liệu đi kèm nguồn.
 - **Nền tảng:** trình duyệt desktop là chính (giảng viên chấm trên máy tính), vẫn hiển thị tốt trên điện thoại.
 
@@ -164,7 +164,7 @@ Không còn mục nào chưa được phủ.
 - **OQ-2 — Cảnh dùng cho demo 3D:** Chọn cảnh nào (ví dụ job 2801)? Có được phép công bố point cloud đó không (dữ liệu nuScenes có điều khoản phi thương mại)? Chủ: nhóm. Cần trước S2. Chặn: REQ-02.
 - **OQ-3 — Video demo:** Ai quay, quay tác vụ nào? Chủ: nhóm. Cần trước S3. Chặn: REQ-12.
 - **OQ-4 — Thành viên:** Tên, MSSV và phần việc của từng người. Chủ: nhóm. Cần trước S1. Chặn: REQ-14.
-- **OQ-5 — Tên môn học và lớp** ghi ở chân trang. Chủ: nhóm. Cần trước S1.
+- **OQ-5 — Tên môn học và lớp** ghi ở chân trang. Chủ: nhóm. Cần trước S1. **Đã đóng 2026-12-13:** không có môn học; chân trang chỉ ghi Nhóm T055.
 - **OQ-6 — License của repo:** Repo chưa có license; có thêm trước khi công khai trang không? Chủ: nhóm. Không chặn REQ nào.
 - **OQ-7 — Ảnh cho 13 tác vụ:** Nhóm có sẵn ảnh kết quả cho từng tác vụ chưa? Chủ: nhóm. Cần trước S1. Chặn: REQ-08.
 
@@ -176,6 +176,6 @@ Không còn mục nào chưa được phủ.
 | OQ-2 | Trả lời một phần | Demo S2 dùng job 34 (task D26-N53-P1-01, CVAT local). Dữ liệu tuần 3 là nuScenes, license CC BY-NC-SA 4.0: công bố được nếu phi thương mại, ghi nguồn, giữ cùng license. Chưa xác nhận job 34 có phải dữ liệu nuScenes không. |
 | OQ-3 | Trả lời | Dùng `D:\demo 3D\demo.mp4` (27 giây, lidar3d trên nuScenes mini scene-0061). Video là bản render kết quả, không quay thao tác trên CVAT — mô tả trên trang phải nói đúng như vậy (xem REQ-12). |
 | OQ-4 | Trả lời một phần | Tên và MSSV đã điền ở commit `dd5340f`. Repo chỉ có một tài khoản commit, nên phần việc từng người vẫn cần nhóm cung cấp. |
-| OQ-5 | Còn mở | Lớp/nhóm: Nhóm T055. Tên môn học chưa có. |
+| OQ-5 | Đã đóng | Không có môn học; chân trang chỉ ghi Nhóm T055. |
 | OQ-6 | Còn mở | Xác nhận repo chưa có file LICENSE. |
 | OQ-7 | Trả lời một phần | Repo không có ảnh (thư mục `fixtures/` không được commit). Có ảnh cho `lidar3d` từ `D:\demo 3D` (`input.png`, `output.png`, `compare.png`); 12 tác vụ còn lại vẫn thiếu. |
